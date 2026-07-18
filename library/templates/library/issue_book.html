@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+Issue Book
+{% endblock %}
+
+{%block content %}
+    
+    <h1>
+        Issue Book
+    </h1>
+
+    <!--Message Start-->
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <p style="color: red;">
+        {{ message }}
+    </p>
+    {% endfor %}
+    {% endif %}
+    <!--Messages End-->
+
+    <form method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+
+        <button type="submit">Issue Book</button>
+
+    </form>
+{% endblock %}

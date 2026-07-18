@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% block title %}
+
+Update Book
+
+{% endblock %}
+    <h1>Update Book</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+
+        <button type="submit">Update</button>
+        <a href="{% url 'book_list' %}">Back</a>
+
+    </form>
+
+{% endblock %}    

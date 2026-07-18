@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Book
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white">
+                    <div class="mb-0">
+                        <h3>
+                            <i class="bi bi-book-half me-2"></i>
+                            Add New Book
+
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div class="card-body p-4">
+                    <form method="post">
+                        {%csrf_token %}
+
+                        {{form.as_p}}
+
+                        <div class="d-flex justify-content-between mt-4">
+
+                            <a href="{% url 'book_list' %}" class="btn btn-primary">
+                                <i class="bi bi-arrow-left"></i>
+                                Back
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-plus-circle"></i>
+                                Add Book
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
