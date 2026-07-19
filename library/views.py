@@ -260,16 +260,41 @@ def issue_book(request):
 def issue_list(request):
     issues = IssueBook.objects.select_related("student", 'book')
 
+    #search
+    query = request.GET.get("query", "")
+
+    if query:
+        issues = issues.filter(
+            Q(student__name__icontains=query) |
+            Q(book__title__icontains=query)
+        )
+
+    # status Filter
+    status = request.GET.get("status", "")
+
+    if status == "issued":
+        issues = issues.filter(returned=False) 
+
+    elif status == "returned":
+        issues = issues.filter(returned=True)  
+
     paginator = Paginator(issues, 5) # 5 issued book per page
 
     page_number = request.GET.get('page')
 
     page_obj = paginator.get_page(page_number)
 
+
+    context = {
+        "page_obj":page_obj,
+        "query":query,
+        "status":status,
+    }
+
    
     
 
-    return render(request, "library/issue_list.html", {'page_obj':page_obj})
+    return render(request, "library/issue_list.html", context)
 
 
 
@@ -405,6 +430,8 @@ def dashboard(request):
         .annotate(issue_count=Count("issuebook"))
         .order_by("-issue_count")[:5]
     )
+
+    
 
     top_students = (
         Student.objects
