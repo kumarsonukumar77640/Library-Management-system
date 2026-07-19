@@ -12,7 +12,8 @@ Features completed:
 - Issue & Return Books
 - Dashboard
 - Bootstrap UI
+- Authentication
 
 Features in progress:
-- Authentication
+
 - Final UI Improvements

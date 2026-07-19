@@ -9,6 +9,7 @@ from django.db.models import Sum
 from datetime import date, datetime, timedelta
 from django.db.models import Count
 from django.db.models.functions import TruncMonth
+from django.contrib.auth.decorators import login_required
 
 
 # Create your views here.
@@ -17,6 +18,7 @@ from django.db.models.functions import TruncMonth
 
 
 # Book List
+@login_required
 def book_list(request):
     query = request.GET.get("query", "")
 
@@ -52,6 +54,9 @@ def book_list(request):
     return render(request, 'library/book_list.html', context)
 
 
+# Add Book
+
+@login_required
 def add_book(request):
     if request.method == 'POST':
         form = BookForm(request.POST)
@@ -70,6 +75,7 @@ def add_book(request):
 
 # Update Book
 
+@login_required
 def update_book(request, id):
     book = get_object_or_404(Book, id=id)
 
@@ -89,6 +95,8 @@ def update_book(request, id):
 
 
 # Delete Book
+
+@login_required
 def delete_book(request, id):
     book = get_object_or_404(Book, id=id) 
 
@@ -103,6 +111,7 @@ def delete_book(request, id):
 
 # student list
 
+@login_required
 def student_list(request):
     students = Student.objects.all()
 
@@ -140,7 +149,9 @@ def student_list(request):
     
     return render(request, "student/student_list.html", context)
 
+# Add Student
 
+@login_required
 def add_student(request):
     if request.method == "POST":
         form = StudentForm(request.POST)
@@ -157,6 +168,8 @@ def add_student(request):
 
 
 # update Student
+
+@login_required
 def update_student(request, id):
     student = get_object_or_404(Student, id=id)
 
@@ -175,6 +188,8 @@ def update_student(request, id):
 
 
 # Delete Student
+
+@login_required
 def delete_student(request, id):
     student = get_object_or_404(Student, id=id)
 
@@ -188,6 +203,8 @@ def delete_student(request, id):
 
 
 # Issue Book
+
+@login_required
 def issue_book(request):
 
     if request.method == "POST":
@@ -237,19 +254,30 @@ def issue_book(request):
     return render(request, 'library/issue_book.html', {'form':form})            
     
 
+# Isssue List
+
+@login_required
 def issue_list(request):
     issues = IssueBook.objects.select_related("student", 'book')
+
+    paginator = Paginator(issues, 5) # 5 issued book per page
+
+    page_number = request.GET.get('page')
+
+    page_obj = paginator.get_page(page_number)
 
    
     
 
-    return render(request, "library/issue_list.html", {'issues':issues})
+    return render(request, "library/issue_list.html", {'page_obj':page_obj})
 
 
 
 
 # Return Book
 
+
+@login_required
 def return_book(request, id):
     issue = get_object_or_404(IssueBook, id=id)
 
@@ -270,6 +298,7 @@ def return_book(request, id):
 
 # Dashboard
 
+@login_required
 def dashboard(request):
 
     today = timezone.now().date()

@@ -53,13 +53,15 @@
 
             </span>
 
-            <a href="#" class="btn btn-light btn-sm">
+            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-light btn-sm">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </button>
 
-                <i class="bi bi-box-arrow-right"></i>
-
-                Logout
-
-            </a>
+            
+            </form>
 
         </div>
 
