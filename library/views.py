@@ -63,7 +63,7 @@ def add_book(request):
 
         if form.is_valid():
             form.save()
-            messages.success(request, "Book Added Sucessfully")
+            messages.success(request, "Book Added Successfully")
             return redirect("book_list")
         
     else:
@@ -84,7 +84,7 @@ def update_book(request, id):
 
         if form.is_valid():
             form.save()
-            messages.success(request, "Book Updated sucessfully")
+            messages.success(request, "Book Updated successfully")
             return redirect("book_list")
         
     else:
@@ -102,7 +102,7 @@ def delete_book(request, id):
 
     if request.method == "POST":
         book.delete()
-        messages.success(request, 'Book deleted Sucessfully')
+        messages.success(request, 'Book deleted Successfully')
         return redirect('book_list')
     
     return render(request, "library/book_delete.html", {'book':book})
@@ -158,7 +158,7 @@ def add_student(request):
 
         if form.is_valid():
             form.save()
-            messages.success(request, 'Student Added Sucessfully')
+            messages.success(request, 'Student Added Successfully')
             return redirect("student_list")
         
     else:
@@ -178,7 +178,7 @@ def update_student(request, id):
 
         if form.is_valid():
             form.save()
-            messages.success(request, 'Student Updated Sucessfully')
+            messages.success(request, 'Student Updated Successfully')
             return redirect('student_list')
 
     else:
@@ -195,7 +195,7 @@ def delete_student(request, id):
 
     if request.method == "POST":
         student.delete()
-        messages.success(request, "Student Deleted Sucessfully")
+        messages.success(request, "Student Deleted Successfully")
         return redirect('student_list')
     
     else:
@@ -211,9 +211,7 @@ def issue_book(request):
         form = IssueBookForm(request.POST)
 
         if form.is_valid():
-
             issue = form.save(commit=False)
-
             book = issue.book
 
             if IssueBook.objects.filter(
@@ -233,14 +231,9 @@ def issue_book(request):
 
                 
 
-                exists = IssueBook.objects.filter(
-                    student=issue.student,
-                    book=issue.book,
-                    returned=False
-                ).exists()
-
                 
-                messages.success(request, "Book issued sucessfully.")
+                
+                messages.success(request, "Book issued successfully.")
 
                 return redirect('issue_list')
             
@@ -314,7 +307,7 @@ def return_book(request, id):
         book = issue.book
         book.available +=1 
         book.save()
-        messages.success(request, "Book returned sucessfully.")
+        messages.success(request, "Book returned successfully.")
 
     return redirect("issue_list")    
 
@@ -327,6 +320,9 @@ def return_book(request, id):
 def dashboard(request):
 
     today = timezone.now().date()
+
+    
+    
 
     total_books = Book.objects.aggregate(
         total=Sum("quantity")
@@ -453,6 +449,10 @@ def dashboard(request):
 
     latest_students = Student.objects.order_by("-id")[:5]
 
+    new_student = Student.objects.filter(
+        created_at__date=timezone.localdate()
+    ).order_by("-created_at").first()
+
     current_hour = datetime.now().hour
 
     if current_hour < 12:
@@ -505,6 +505,7 @@ def dashboard(request):
         "context_query":request.GET.urlencode(),
         "overdue_count":overdue_count,
         "top_students":top_students,
+        "new_student":new_student
         
     }
 
