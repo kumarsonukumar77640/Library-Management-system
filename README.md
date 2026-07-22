@@ -14,6 +14,22 @@ A web-based Library Management System built with Django that helps manage books,
 -Responsive Bootstrap UI
 -Chart.js Dashboard
 
+
+## Dashboard
+
+dashboard libarary ke overview provide karta hai
+
+- Total Books
+- Available Books
+- Issued Books
+- Returned Books
+- Total Students
+- Today's Issues
+- Today Returns
+- Recent Issue Activity
+- Charts for library Statistics
+
+
 ## Tech Stack
 
 -Python
