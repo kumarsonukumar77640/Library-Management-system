@@ -1,19 +1,54 @@
 # Library Management System
 
-A Django-based Library Management System.
+A web-based Library Management System built with Django that helps manage books, students, and book issue/return.
 
-## Status
 
-🚧 Project is currently under development.
+## Features
 
-Features completed:
-- Book Management
-- Student Management
-- Issue & Return Books
-- Dashboard
-- Bootstrap UI
-- Authentication
+-User Authentication(Login and Logout)
+-Dashboard with Library statistics
+-Book Management (CRUD)
+-Student Management (CRUD)
+-Issue and Return Books
+-Search and Pagination
+-Responsive Bootstrap UI
+-Chart.js Dashboard
 
-Features in progress:
+## Tech Stack
 
-- Final UI Improvements
+-Python
+-Django
+-SQLite
+-HTML
+-CSS
+-Bootstrap 5
+-Chart.js
+
+
+
+
+## 📸 Screenshots
+
+### Login Page
+
+![Login](screenshots/login.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Student List
+
+![Students](screenshots/students.png)
+
+### Book List
+
+![Books](screenshots/books.png)
+
+### Issue Book
+
+![Issue Book](screenshots/issue_book.png)
+
+### Issue Book List
+
+![Issue Book List](screenshots/issue_list.png)

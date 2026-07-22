@@ -23,6 +23,9 @@ def book_list(request):
     query = request.GET.get("query", "")
 
     books = Book.objects.all().order_by("-id")
+
+    
+    
     
 
     if query:
@@ -180,7 +183,8 @@ def update_student(request, id):
             form.save()
             messages.success(request, 'Student Updated Successfully')
             return redirect('student_list')
-
+        
+        
     else:
         form = StudentForm(instance=student) 
 
@@ -451,7 +455,7 @@ def dashboard(request):
 
     new_student = Student.objects.filter(
         created_at__date=timezone.localdate()
-    ).order_by("-created_at").first()
+    ).order_by("-created_at").first() or 0
 
     current_hour = datetime.now().hour
 

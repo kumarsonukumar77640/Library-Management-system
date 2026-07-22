@@ -5,7 +5,7 @@ from .models import Student, Book, IssueBook
 class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
-        fields = "__all__"
+        fields = ['name', 'email', 'phone']
 
         widgets = {
             "name":forms.TextInput(attrs={"class":"form-control", "placeholder":"Enter Name"}),
