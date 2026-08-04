@@ -23,4 +23,14 @@ urlpatterns = [
     path("issue/", views.issue_list, name='issue_list'),
     path("issue/add/", views.issue_book, name='issue_book'),
     path("return/<int:id>/", views.return_book, name='return_book'),
+
+    #API
+    path('api/students/', views.StudentListCreateAPIView.as_view(), name='student-list'),
+    path('api/students/<int:pk>/', views.StudentRetrieveUpdateDestroyAPIView.as_view(), name='student-detail'),
+
+    path('api/books/', views.BookListCreateAPIView.as_view(), name='book-list'),
+    path('api/books/<int:pk>/', views.BookRetreiveUpdateDestroyAPIView.as_view(), name='book-detail'),
+
+    path('api/issues/', views.IssueBookListCreateAPIView.as_view(), name='issue-list'),
+    path('api/issues/<int:pk>/return/', views.ReturnBookAPIView.as_view(), name='return-book'),
 ]

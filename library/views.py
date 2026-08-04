@@ -11,6 +11,15 @@ from django.db.models import Count
 from django.db.models.functions import TruncMonth
 from django.contrib.auth.decorators import login_required
 
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+
+from .serializers import StudentSerializer, BookSerializer, IssueBookSerializer
+from rest_framework.exceptions import ValidationError
+from rest_framework import generics
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+
 
 # Create your views here.
 
@@ -431,6 +440,8 @@ def dashboard(request):
         .order_by("-issue_count")[:5]
     )
 
+
+
     
 
     top_students = (
@@ -516,3 +527,76 @@ def dashboard(request):
     return render(request, "library/dashboard.html", context)
 
 
+class StudentListCreateAPIView(ListCreateAPIView):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+class StudentRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+
+class BookListCreateAPIView(ListCreateAPIView):
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer    
+
+
+class BookRetreiveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+    queryset = Book.objects.all()
+    serializer_class = BookSerializer 
+
+
+
+class IssueBookListCreateAPIView(generics.ListCreateAPIView):
+    queryset = IssueBook.objects.all()
+    serializer_class = IssueBookSerializer
+
+
+    def perform_create(self, serializer):
+        student = serializer.validated_data["student"]
+        book = serializer.validated_data["book"]
+
+        # check if the student has already has this book issued
+        if IssueBook.objects.filter(
+            student=student,
+            book=book,
+            returned=False
+        ).exists():
+            raise ValidationError('This student has already issued this book.')
+
+
+
+       # check if book is available or not
+        if book.available <= 0:
+            raise ValidationError("Book is not available.")
+
+        book.available -= 1
+        book.save()
+
+        serializer.save()
+
+
+class ReturnBookAPIView(APIView):
+
+    def patch(self, request, pk):
+        issue = get_object_or_404(IssueBook, pk=pk)
+
+        if issue.returned:
+            return Response(
+                {"message":"Book is already returned."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        issue.returned = True
+        issue.return_date = timezone.now().date()
+
+        book = issue.book
+        book.available += 1
+
+        issue.save()
+        book.save()
+
+        return Response(
+            {"message":"Book returned successfully."},
+            status=status.HTTP_200_OK
+        )

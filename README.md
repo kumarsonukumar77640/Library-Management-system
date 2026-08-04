@@ -1,23 +1,25 @@
 # Library Management System
 
-A web-based Library Management System built with Django that helps manage books, students, and book issue/return.
-
+A web-based Library Management System built with Django that helps manage books, students, and book issue/return operations. The project also provides REST APIs built with Django REST Framework for frontend or third-party integration.
 
 ## Features
 
--User Authentication(Login and Logout)
--Dashboard with Library statistics
--Book Management (CRUD)
--Student Management (CRUD)
--Issue and Return Books
--Search and Pagination
--Responsive Bootstrap UI
--Chart.js Dashboard
-
+- User Authentication (Login & Logout)
+- Dashboard with Library Statistics
+- Book Management (CRUD)
+- Student Management (CRUD)
+- Issue and Return Books
+- Search and Pagination
+- Responsive Bootstrap UI
+- Chart.js Dashboard
+- REST APIs using Django REST Framework
+- JSON-based API Responses
+- Book Availability Validation
+- Duplicate Book Issue Prevention
 
 ## Dashboard
 
-dashboard libarary ke overview provide karta hai
+The dashboard provides an overview of the library.
 
 - Total Books
 - Available Books
@@ -25,23 +27,52 @@ dashboard libarary ke overview provide karta hai
 - Returned Books
 - Total Students
 - Today's Issues
-- Today Returns
+- Today's Returns
 - Recent Issue Activity
-- Charts for library Statistics
+- Charts for Library Statistics
 
+## REST API
+
+The project includes REST APIs developed using **Django REST Framework**.
+
+### Books API
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/books/` | Get all books |
+| POST | `/api/books/` | Add a new book |
+| GET | `/api/books/<id>/` | Get book details |
+| PUT/PATCH | `/api/books/<id>/` | Update a book |
+| DELETE | `/api/books/<id>/` | Delete a book |
+
+### Students API
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/students/` | Get all students |
+| POST | `/api/students/` | Add a new student |
+| GET | `/api/students/<id>/` | Get student details |
+| PUT/PATCH | `/api/students/<id>/` | Update a student |
+| DELETE | `/api/students/<id>/` | Delete a student |
+
+### Issue Book API
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/issues/` | Get all issued books |
+| POST | `/api/issues/` | Issue a book |
+| PATCH | `/api/issues/<id>/return/` | Return an issued book |
 
 ## Tech Stack
 
--Python
--Django
--SQLite
--HTML
--CSS
--Bootstrap 5
--Chart.js
-
-
-
+- Python
+- Django
+- Django REST Framework
+- SQLite
+- HTML
+- CSS
+- Bootstrap 5
+- Chart.js
 
 ## 📸 Screenshots
 
