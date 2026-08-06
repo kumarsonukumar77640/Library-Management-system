@@ -21,7 +21,7 @@ class BookForm(forms.ModelForm):
         widgets = {
             "title":forms.TextInput(attrs={"class":"form-control", "placeholder":"Enter Book Title"}),
             "author":forms.TextInput(attrs={"class":"form-control", "placeholder":"Enter Author Name"}),
-            "isbn":forms.NumberInput(attrs={"class":"form-control", "placeholder":"Enter ISBN"}),
+            "isbn":forms.TextInput(attrs={"class":"form-control", "placeholder":"Enter ISBN"}),
             "quantity":forms.NumberInput(attrs={"class":"form-control", "placeholder":"Enter Total Quantity", "min":1}),
             "available":forms.NumberInput(attrs={"class":"form-control", "placeholder":"Available Books", "min":0}),
         } 

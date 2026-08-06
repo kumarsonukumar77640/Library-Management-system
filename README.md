@@ -1,6 +1,16 @@
-# Library Management System
+# 📚 Library Management System
 
 A web-based Library Management System built with Django that helps manage books, students, and book issue/return operations. The project also provides REST APIs built with Django REST Framework for frontend or third-party integration.
+
+## 🔗 Live Demo
+
+**Live Website:** https://library-management-system-bm1a.onrender.com
+
+## 📂 GitHub Repository
+
+**Repository:** https://github.com/kumarsonukumar77640/Library-Management-system
+
+
 
 ## Features
 
@@ -68,11 +78,34 @@ The project includes REST APIs developed using **Django REST Framework**.
 - Python
 - Django
 - Django REST Framework
-- SQLite
+- PostgreSQL
+- SQLite (Development)
 - HTML
 - CSS
 - Bootstrap 5
 - Chart.js
+- Render
+- Git & GitHub
+
+
+## Installation
+
+```bash
+git clone https://github.com/kumarsonukumar77640/Library-Management-system.git
+
+cd Library-Management-system
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py runserver
+```
 
 ## 📸 Screenshots
 

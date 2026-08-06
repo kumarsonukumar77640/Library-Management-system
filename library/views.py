@@ -531,20 +531,18 @@ class StudentListCreateAPIView(ListCreateAPIView):
     queryset = Student.objects.all()
     serializer_class = StudentSerializer
 
+
 class StudentRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     queryset = Student.objects.all()
     serializer_class = StudentSerializer
 
-
 class BookListCreateAPIView(ListCreateAPIView):
     queryset = Book.objects.all()
-    serializer_class = BookSerializer    
+    serializer_class = BookSerializer
 
-
-class BookRetreiveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+class BookRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     queryset = Book.objects.all()
-    serializer_class = BookSerializer 
-
+    serializer_class = BookSerializer            
 
 
 class IssueBookListCreateAPIView(generics.ListCreateAPIView):
