@@ -14,6 +14,7 @@ A web-based Library Management System built with Django that helps manage books,
 
 ## Features
 
+- User Registration
 - User Authentication (Login & Logout)
 - Dashboard with Library Statistics
 - Book Management (CRUD)
@@ -108,6 +109,10 @@ python manage.py runserver
 ```
 
 ## 📸 Screenshots
+
+### Registration Page
+
+![Registration](screenshots/register.png)
 
 ### Login Page
 
